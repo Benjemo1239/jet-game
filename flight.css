@@ -1,11 +1,12 @@
 
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
-html, body {
+html,
+body {
+  margin: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -13,135 +14,131 @@ html, body {
   color: white;
   font-family: Arial, sans-serif;
   touch-action: none;
-  user-select: none;
 }
 
 #game {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: linear-gradient(
-    to bottom,
-    #173b60,
-    #4c83a5 45%,
-    #b2c5ca 75%,
-    #657b69
-  );
+  background: #82b9df;
 }
 
-#sky {
-  position: absolute;
+#scene {
+  position: fixed;
   inset: 0;
-  background: radial-gradient(
-    ellipse at 50% 70%,
-    transparent 20%,
-    rgba(0,0,0,.25)
-  );
+  z-index: 0;
 }
+
+#scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* KOPFZEILE */
 
 .flight-header {
   position: absolute;
+  z-index: 5;
   top: 0;
   left: 0;
   width: 100%;
-  padding: 14px;
+  min-height: 55px;
+  padding: 16px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(5,12,22,.72);
-  z-index: 10;
-  font-size: 10px;
-  letter-spacing: 1px;
+  gap: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 12, 22, 0.9),
+    rgba(5, 12, 22, 0.1)
+  );
+  font-size: 11px;
+  letter-spacing: 1.5px;
 }
 
 .flight-header a {
   color: white;
   text-decoration: none;
+  font-weight: bold;
 }
 
-#flightStatus {
-  color: #71e6a1;
+/* KAMERA */
+
+.camera-toggle {
+  position: absolute;
+  z-index: 6;
+  top: 70px;
+  right: 18px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 6px;
+  background: rgba(8, 20, 34, 0.8);
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
 }
+
+/* HUD */
 
 .hud {
   position: absolute;
-  top: 70px;
-  left: 12px;
-  right: 12px;
+  z-index: 4;
+  top: 75px;
+  left: 18px;
   display: flex;
-  gap: 7px;
-  z-index: 5;
+  gap: 10px;
 }
 
 .instrument {
-  background: rgba(5,12,22,.72);
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: 6px;
-  padding: 9px 4px;
-  flex: 1;
-  min-width: 0;
-  text-align: center;
+  min-width: 90px;
+  padding: 10px;
+  background: rgba(5, 16, 29, 0.78);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 5px;
 }
 
 .instrument span {
   display: block;
   font-size: 8px;
+  letter-spacing: 1px;
   color: #b7c8d8;
 }
 
 .instrument strong {
   display: inline-block;
   margin-top: 5px;
-  font-size: 23px;
+  font-size: 24px;
+  font-weight: 600;
 }
 
 .instrument small {
+  margin-left: 3px;
   font-size: 9px;
   color: #b7c8d8;
 }
 
-.horizon {
-  position: absolute;
-  top: 48%;
-  left: 0;
-  width: 100%;
-  z-index: 2;
-}
-
-.horizon-line {
-  height: 2px;
-  background: rgba(255,255,255,.65);
-  box-shadow: 0 0 12px white;
-}
-
-.crosshair {
-  position: absolute;
-  left: 50%;
-  top: -18px;
-  transform: translateX(-50%);
-  font-size: 35px;
-  color: #aaffc8;
-}
-
-#aircraft {
-  position: absolute;
-  left: 50%;
-  top: 58%;
-  transform: translate(-50%,-50%);
-  font-size: 65px;
-  color: #18212a;
-  z-index: 4;
-}
+/* STEUERUNG */
 
 .controls {
   position: absolute;
-  bottom: 42px;
-  left: 14px;
-  right: 14px;
+  z-index: 5;
+  bottom: 45px;
+  left: 0;
+  width: 100%;
+  padding: 0 24px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  z-index: 10;
+  pointer-events: none;
+}
+
+.joystick-area,
+.engine {
+  pointer-events: auto;
 }
 
 .joystick-area {
@@ -151,19 +148,72 @@ html, body {
   gap: 8px;
 }
 
-.joystick-area > label {
+.joystick-area label,
+.engine > span,
+.joystick-caption {
   font-size: 10px;
-  letter-spacing: 1px;
-  color: #c9d8e6;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 1px 5px black;
 }
 
 #controlMode {
-  background: rgba(5,12,22,.9);
+  width: 150px;
+  padding: 9px;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 5px;
+  background: rgba(5,16,29,0.9);
   color: white;
-  border: 1px solid #718da4;
-  border-radius: 7px;
-  padding: 8px;
   font-size: 10px;
+}
+
+#joystick {
+  width: 145px;
+  height: 145px;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+
+#joystickBase {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(255,255,255,0.6);
+  border-radius: 50%;
+  background: rgba(8,20,34,0.45);
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+#joystickBase::before,
+#joystickBase::after {
+  content: "";
+  position: absolute;
+  background: rgba(255,255,255,0.2);
+}
+
+#joystickBase::before {
+  width: 1px;
+  height: 100%;
+}
+
+#joystickBase::after {
+  width: 100%;
+  height: 1px;
+}
+
+#joystickKnob {
+  width: 43px;
+  height: 43px;
+  z-index: 1;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f3f6fa, #899aaa);
+  border: 2px solid #fff;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+  pointer-events: none;
 }
 
 .rudder-buttons {
@@ -171,152 +221,106 @@ html, body {
   gap: 8px;
 }
 
-.rudder-buttons[hidden] {
-  display: none;
-}
-
 .rudder-buttons button {
-  background: rgba(110,65,45,.9);
+  padding: 9px;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 5px;
+  background: rgba(8,20,34,0.85);
   color: white;
-  border: 1px solid rgba(255,255,255,.4);
-  border-radius: 7px;
-  padding: 10px 12px;
   font-size: 10px;
 }
 
-#joystick {
-  width: 150px;
-  height: 150px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  touch-action: none;
-}
-
-#joystickBase {
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #344c60, #142333);
-  border: 3px solid #7890a3;
-  box-shadow:
-    inset 0 0 18px rgba(0,0,0,.8),
-    0 4px 15px rgba(0,0,0,.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-#joystickBase::before {
-  content: "";
-  position: absolute;
-  width: 70%;
-  height: 70%;
-  border: 1px dashed rgba(255,255,255,.25);
-  border-radius: 50%;
-}
-
-#joystickKnob {
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #e1e9ef, #75899a);
-  border: 3px solid #d5e0e8;
-  box-shadow: 0 4px 10px rgba(0,0,0,.5);
-  position: relative;
-  z-index: 2;
-  transform: translate(0,0);
-  touch-action: none;
-}
-
-.joystick-caption {
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #b7c8d8;
-}
+/* SCHUBHEBEL */
 
 .engine {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  background: rgba(5,12,22,.78);
-  padding: 12px 10px;
-  border: 1px solid rgba(255,255,255,.3);
-  border-radius: 12px;
-}
-
-.engine > span {
-  font-size: 10px;
-  letter-spacing: 1px;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 7px;
+  background: rgba(5,16,29,0.78);
 }
 
 .throttle-control {
+  height: 150px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  justify-content: space-between;
+  gap: 8px;
   font-size: 10px;
 }
 
 #throttleLever {
-  appearance: none;
-  -webkit-appearance: none;
-  writing-mode: vertical-lr;
-  direction: rtl;
-  width: 38px;
-  height: 145px;
-  background: #263b4d;
-  border-radius: 12px;
-  touch-action: none;
-}
-
-#throttleLever::-webkit-slider-thumb {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 38px;
-  height: 25px;
-  border-radius: 6px;
-  background: #e2e8ef;
-  border: 2px solid #6b879c;
-}
-
-#throttleLever::-moz-range-thumb {
-  width: 34px;
-  height: 21px;
-  border-radius: 6px;
-  background: #e2e8ef;
-  border: 2px solid #6b879c;
+  width: 110px;
+  height: 28px;
+  transform: rotate(-90deg);
+  margin: 40px 0;
+  accent-color: #e44b43;
+  touch-action: pan-x;
 }
 
 #throttleValue {
-  color: #71e6a1;
-  font-size: 13px;
+  font-size: 19px;
 }
+
+/* FUSSZEILE */
 
 .flight-footer {
   position: absolute;
-  bottom: 10px;
-  left: 14px;
-  right: 14px;
+  z-index: 4;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 30px;
+  padding: 8px 18px;
   display: flex;
   justify-content: space-between;
-  color: rgba(255,255,255,.75);
+  background: rgba(5,16,29,0.8);
   font-size: 9px;
-  z-index: 5;
+  letter-spacing: 1px;
 }
 
-@media (max-width: 500px) {
+/* MOBIL */
+
+@media (max-width: 600px) {
   .flight-header {
-    font-size: 8px;
-    padding: 12px 8px;
+    padding: 13px 10px;
+    font-size: 9px;
+    gap: 5px;
+  }
+
+  .hud {
+    top: 65px;
+    left: 8px;
+    gap: 5px;
+  }
+
+  .instrument {
+    min-width: 75px;
+    padding: 7px;
+  }
+
+  .instrument span {
+    font-size: 7px;
+  }
+
+  .instrument strong {
+    font-size: 19px;
+  }
+
+  .camera-toggle {
+    top: 132px;
+    right: 9px;
+    padding: 9px;
+    font-size: 9px;
   }
 
   .controls {
-    left: 5px;
-    right: 5px;
     bottom: 40px;
+    padding: 0 10px;
   }
 
   #joystick {
@@ -325,25 +329,19 @@ html, body {
   }
 
   #joystickBase {
-    width: 118px;
-    height: 118px;
-  }
-
-  #joystickKnob {
-    width: 48px;
-    height: 48px;
+    width: 105px;
+    height: 105px;
   }
 
   .engine {
-    padding: 9px 7px;
+    padding: 8px;
   }
 
-  #throttleLever {
+  .throttle-control {
     height: 125px;
   }
 
-  .rudder-buttons button {
-    padding: 9px 7px;
-    font-size: 9px;
+  #controlMode {
+    width: 125px;
   }
 }
