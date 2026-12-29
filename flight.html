@@ -5,12 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#101b2a">
-  <title>JET GAME | Flight Simulator</title>
+  <title>JET GAME | 3D Flight Simulator</title>
   <link rel="stylesheet" href="flight.css">
 </head>
 <body>
   <div id="game">
-    <div id="sky"></div>
+
+    <!-- 3D-Welt -->
+    <div id="scene"></div>
 
     <header class="flight-header">
       <a href="index.html">← HAUPTMENÜ</a>
@@ -18,17 +20,25 @@
       <span id="flightStatus">READY</span>
     </header>
 
+    <!-- Kamera-Umschaltung -->
+    <button id="cameraToggle" class="camera-toggle">
+      KAMERA: AUSSENANSICHT
+    </button>
+
+    <!-- Fluginstrumente -->
     <div class="hud">
       <div class="instrument">
         <span>GESCHWINDIGKEIT</span>
         <strong id="speed">0</strong>
         <small>KM/H</small>
       </div>
+
       <div class="instrument">
         <span>FLUGHÖHE</span>
         <strong id="altitude">1000</strong>
         <small>M</small>
       </div>
+
       <div class="instrument">
         <span>TRIEBWERK</span>
         <strong id="throttle">0</strong>
@@ -36,17 +46,12 @@
       </div>
     </div>
 
-    <div class="horizon">
-      <div class="horizon-line"></div>
-      <div class="crosshair">+</div>
-    </div>
-
-    <div id="aircraft">✈</div>
-
+    <!-- Steuerung -->
     <div class="controls">
 
       <div class="joystick-area">
         <label for="controlMode">STEUERUNG</label>
+
         <select id="controlMode">
           <option value="simple">VEREINFACHT</option>
           <option value="complex">KOMPLEX</option>
@@ -68,20 +73,29 @@
 
       <div class="engine">
         <span>SCHUB</span>
+
         <div class="throttle-control">
           <span>100%</span>
-          <input type="range" id="throttleLever" min="0" max="100" value="0">
+          <input
+            type="range"
+            id="throttleLever"
+            min="0"
+            max="100"
+            value="0"
+          >
           <span>0%</span>
         </div>
+
         <strong id="throttleValue">0%</strong>
       </div>
 
     </div>
 
     <div class="flight-footer">
-      <span>FLIGHT SIMULATOR</span>
+      <span>3D FLIGHT SIMULATOR</span>
       <span id="heading">KURS: 000°</span>
     </div>
+
   </div>
 
   <script type="module" src="flight.js"></script>
