@@ -11,13 +11,17 @@ const headingDisplay = document.getElementById("heading");
 const statusDisplay = document.getElementById("flightStatus");
 
 const throttleLever = document.getElementById("throttleLever");
-const controlMode = document.getElementById("controlMode");
+const controlMode = document.getElementById("menuControlMode");
 const rudderButtons = document.getElementById("rudderButtons");
-const cameraToggle = document.getElementById("cameraToggle");
 
 const joystick = document.getElementById("joystick");
 const joystickBase = document.getElementById("joystickBase");
 const joystickKnob = document.getElementById("joystickKnob");
+
+const pauseButton = document.getElementById("pauseButton");
+const pauseMenu = document.getElementById("pauseMenu");
+const resumeButton = document.getElementById("resumeButton");
+const cameraToggle = document.getElementById("cameraToggle");
 
 // 3D-SZENE
 const scene = new THREE.Scene();
@@ -40,9 +44,6 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-sceneElement.style.position = "fixed";
-sceneElement.style.inset = "0";
-sceneElement.style.zIndex = "0";
 sceneElement.appendChild(renderer.domElement);
 
 // LICHT
@@ -50,10 +51,15 @@ const sunlight = new THREE.DirectionalLight(0xffffff, 2.2);
 sunlight.position.set(-100, 200, -100);
 scene.add(sunlight);
 
-scene.add(new THREE.HemisphereLight(0xc9e7ff, 0x526044, 1.5));
+scene.add(
+  new THREE.HemisphereLight(0xc9e7ff, 0x526044, 1.5)
+);
 
 // LANDSCHAFT
-const terrainGeometry = new THREE.PlaneGeometry(1800, 1800, 100, 100);
+const terrainGeometry = new THREE.PlaneGeometry(
+  1800, 1800, 100, 100
+);
+
 terrainGeometry.rotateX(-Math.PI / 2);
 
 const positions = terrainGeometry.attributes.position;
@@ -140,7 +146,7 @@ for (let i = 0; i < 45; i++) {
   scene.add(cloud);
 }
 
-// EIGENES 3D-JETMODELL
+// JETMODELL
 const aircraft = new THREE.Group();
 scene.add(aircraft);
 
@@ -162,7 +168,6 @@ const canopyMaterial = new THREE.MeshStandardMaterial({
   roughness: 0.15
 });
 
-// Rumpf
 const fuselage = new THREE.Mesh(
   new THREE.CylinderGeometry(0.65, 0.9, 10, 12),
   metal
@@ -170,7 +175,6 @@ const fuselage = new THREE.Mesh(
 fuselage.rotation.x = Math.PI / 2;
 aircraft.add(fuselage);
 
-// Nase
 const nose = new THREE.Mesh(
   new THREE.ConeGeometry(0.65, 3, 12),
   metal
@@ -179,15 +183,12 @@ nose.rotation.x = -Math.PI / 2;
 nose.position.z = -6.3;
 aircraft.add(nose);
 
-// Tragflächen
 const wings = new THREE.Mesh(
   new THREE.BoxGeometry(13, 0.22, 3.2),
   metal
 );
-wings.position.z = 0.1;
 aircraft.add(wings);
 
-// Heckflügel
 const tailWings = new THREE.Mesh(
   new THREE.BoxGeometry(5, 0.18, 1.5),
   metal
@@ -195,7 +196,6 @@ const tailWings = new THREE.Mesh(
 tailWings.position.set(0, 0.1, 4);
 aircraft.add(tailWings);
 
-// Seitenleitwerk
 const fin = new THREE.Mesh(
   new THREE.BoxGeometry(0.25, 2.4, 2),
   darkMetal
@@ -203,7 +203,6 @@ const fin = new THREE.Mesh(
 fin.position.set(0, 1.1, 3.5);
 aircraft.add(fin);
 
-// Cockpit
 const canopy = new THREE.Mesh(
   new THREE.SphereGeometry(0.85, 16, 10),
   canopyMaterial
@@ -212,7 +211,6 @@ canopy.scale.set(0.85, 0.65, 1.9);
 canopy.position.set(0, 0.72, -1.5);
 aircraft.add(canopy);
 
-// Triebwerköffnung
 const engine = new THREE.Mesh(
   new THREE.CylinderGeometry(0.55, 0.7, 0.5, 16),
   darkMetal
@@ -240,24 +238,46 @@ const input = {
 };
 
 let joystickPointer = null;
+let paused = false;
 let cameraMode = "external";
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
 
-// KAMERA UMSCHALTEN
-cameraToggle.addEventListener("click", () => {
-  cameraMode = cameraMode === "external" ? "cockpit" : "external";
+// PAUSE
+function pauseGame() {
+  paused = true;
+  pauseMenu.hidden = false;
+  statusDisplay.textContent = "PAUSED";
+  input.x = 0;
+  input.y = 0;
+  input.rudder = 0;
+  joystickKnob.style.transform = "translate(0px, 0px)";
+}
 
-  cameraToggle.textContent =
-    cameraMode === "external"
-      ? "KAMERA: AUSSENANSICHT"
-      : "KAMERA: COCKPIT";
+function resumeGame() {
+  paused = false;
+  pauseMenu.hidden = true;
+  statusDisplay.textContent = "FLIGHT ACTIVE";
+  previousTime = performance.now();
+}
+
+pauseButton.addEventListener("click", pauseGame);
+resumeButton.addEventListener("click", resumeGame);
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    if (paused) {
+      resumeGame();
+    } else {
+      pauseGame();
+    }
+  }
 });
 
 // STEUERUNGSMODUS
-controlMode.addEventListener("change", () => {
+function updateControlMode() {
   rudderButtons.hidden = controlMode.value !== "complex";
 
   input.x = 0;
@@ -265,10 +285,29 @@ controlMode.addEventListener("change", () => {
   input.rudder = 0;
 
   joystickKnob.style.transform = "translate(0px, 0px)";
+}
+
+controlMode.addEventListener("change", updateControlMode);
+
+// KAMERA
+function updateCameraLabel() {
+  cameraToggle.textContent =
+    cameraMode === "external"
+      ? "KAMERA: AUSSENANSICHT"
+      : "KAMERA: COCKPIT";
+}
+
+cameraToggle.addEventListener("click", () => {
+  cameraMode =
+    cameraMode === "external" ? "cockpit" : "external";
+
+  updateCameraLabel();
 });
 
 // JOYSTICK
 function moveJoystick(event) {
+  if (paused) return;
+
   const rect = joystickBase.getBoundingClientRect();
 
   const centerX = rect.left + rect.width / 2;
@@ -293,6 +332,8 @@ function moveJoystick(event) {
 }
 
 joystick.addEventListener("pointerdown", event => {
+  if (paused) return;
+
   event.preventDefault();
   joystickPointer = event.pointerId;
   joystick.setPointerCapture(event.pointerId);
@@ -301,6 +342,7 @@ joystick.addEventListener("pointerdown", event => {
 
 joystick.addEventListener("pointermove", event => {
   if (event.pointerId !== joystickPointer) return;
+
   event.preventDefault();
   moveJoystick(event);
 });
@@ -322,6 +364,8 @@ function bindRudder(id, direction) {
   const button = document.getElementById(id);
 
   button.addEventListener("pointerdown", event => {
+    if (paused) return;
+
     event.preventDefault();
     input.rudder = direction;
     button.setPointerCapture(event.pointerId);
@@ -348,9 +392,17 @@ throttleLever.addEventListener("input", () => {
 let previousTime = performance.now();
 
 function update(now) {
+  requestAnimationFrame(update);
+
+  if (paused) {
+    renderer.render(scene, camera);
+    return;
+  }
+
   const dt = Math.min((now - previousTime) / 1000, 0.05);
   previousTime = now;
 
+  // GESCHWINDIGKEIT
   const thrust = flight.throttle * 0.13;
   const drag = flight.speed * 0.018;
 
@@ -359,52 +411,77 @@ function update(now) {
 
   const controlPower = clamp(flight.speed / 180, 0.15, 1);
 
-  let pitchInput = 0;
-  let rollInput = 0;
-  let turnInput = 0;
+  // STEUERUNG
+  let pitchInput = -input.y;
+  let rollInput = input.x;
+  let rudderInput = input.rudder;
 
   if (controlMode.value === "simple") {
-    pitchInput = -input.y;
-    rollInput = input.x;
-    turnInput = input.x;
-  } else {
-    pitchInput = input.y;
-    rollInput = input.x;
-    turnInput = input.rudder;
+    // Vereinfacht: seitliche Bewegung lenkt und rollt zugleich.
+    rudderInput = 0;
   }
 
+  // ROLLEN
   flight.roll += (
     rollInput * 75 * controlPower -
-    flight.roll * 2.3
+    flight.roll * 1.8
   ) * dt;
 
   flight.roll = clamp(flight.roll, -85, 85);
 
-  const bankTurn = controlMode.value === "simple"
-    ? turnInput * 40
-    : Math.sin(flight.roll * Math.PI / 180) * 55 + turnInput * 30;
-
-  flight.heading += bankTurn * controlPower * dt;
-  flight.heading = (flight.heading + 360) % 360;
-
+  // NICKEN
   flight.pitch += (
     pitchInput * 55 -
-    flight.pitch * 1.8
+    flight.pitch * 1.2
   ) * dt;
 
-  flight.pitch = clamp(flight.pitch, -40, 40);
+  flight.pitch = clamp(flight.pitch, -65, 65);
 
-  const climb = Math.sin(flight.pitch * Math.PI / 180);
-  flight.altitude += climb * flight.speed * 0.22 * dt;
-  flight.altitude = clamp(flight.altitude, 0, 20000);
+  // KURVENFLUG
+  // Die Rollneigung und das Ziehen am Stick
+  // beeinflussen gemeinsam die Kurvenrichtung.
+  const bankAngle = flight.roll * Math.PI / 180;
 
-  // JET BEWEGEN
+  const bankTurn =
+    Math.sin(bankAngle) *
+    pitchInput *
+    65;
+
+  const simpleTurn =
+    controlMode.value === "simple"
+      ? rollInput * 40
+      : 0;
+
+  flight.heading += (
+    bankTurn + simpleTurn + rudderInput * 30
+  ) * controlPower * dt;
+
+  flight.heading = (flight.heading + 360) % 360;
+
+  // FLUGZEUGAUSRICHTUNG
   aircraft.rotation.order = "YXZ";
   aircraft.rotation.y = -flight.heading * Math.PI / 180;
   aircraft.rotation.x = flight.pitch * Math.PI / 180;
   aircraft.rotation.z = -flight.roll * Math.PI / 180;
 
-  // FLUGANZEIGE
+  // BEWEGUNG
+  const forward = new THREE.Vector3(0, 0, -1);
+  forward.applyQuaternion(aircraft.quaternion);
+
+  const speedMs = flight.speed / 3.6;
+
+  aircraft.position.addScaledVector(
+    forward,
+    speedMs * dt * 0.035
+  );
+
+  flight.altitude += forward.y * speedMs * dt;
+  flight.altitude = clamp(flight.altitude, 0, 20000);
+
+  aircraft.position.y =
+    18 + (flight.altitude - 1000) * 0.02;
+
+  // ANZEIGEN
   speedDisplay.textContent = Math.round(flight.speed);
   altitudeDisplay.textContent = Math.round(flight.altitude);
   throttleDisplay.textContent = Math.round(flight.throttle);
@@ -420,26 +497,28 @@ function update(now) {
 
   // KAMERA
   if (cameraMode === "external") {
-    const cameraOffset = new THREE.Vector3(0, 5, 17);
-    cameraOffset.applyQuaternion(aircraft.quaternion);
+    const offset = new THREE.Vector3(0, 5, 17);
+    offset.applyQuaternion(aircraft.quaternion);
 
-    camera.position.copy(aircraft.position).add(cameraOffset);
+    camera.position.copy(aircraft.position).add(offset);
     camera.lookAt(aircraft.position);
   } else {
     const cockpitPosition = new THREE.Vector3(0, 0.85, -1.5);
     cockpitPosition.applyQuaternion(aircraft.quaternion);
+
     camera.position.copy(aircraft.position).add(cockpitPosition);
 
-    const forward = new THREE.Vector3(0, 0, -1);
-    forward.applyQuaternion(aircraft.quaternion);
+    const viewDirection = new THREE.Vector3(0, 0, -1);
+    viewDirection.applyQuaternion(aircraft.quaternion);
 
     camera.lookAt(
-      camera.position.clone().add(forward.multiplyScalar(100))
+      camera.position.clone().add(
+        viewDirection.multiplyScalar(100)
+      )
     );
   }
 
   renderer.render(scene, camera);
-  requestAnimationFrame(update);
 }
 
 window.addEventListener("resize", () => {
@@ -448,6 +527,9 @@ window.addEventListener("resize", () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
+updateControlMode();
+updateCameraLabel();
+
 requestAnimationFrame(update);
 
-console.log("JET GAME 3D SYSTEM ONLINE");
+console.log("JET GAME FLIGHT SYSTEM ONLINE");
