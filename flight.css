@@ -1,0 +1,244 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #101b2a;
+  color: white;
+  font-family: Arial, sans-serif;
+  touch-action: none;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    #173b60 0%,
+    #4c83a5 45%,
+    #b2c5ca 75%,
+    #657b69 100%
+  );
+}
+
+#sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 70%, transparent 20%, rgba(0,0,0,.25) 100%);
+}
+
+.flight-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(5, 12, 22, .65);
+  z-index: 10;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.flight-header a {
+  color: white;
+  text-decoration: none;
+}
+
+#flightStatus {
+  color: #71e6a1;
+}
+
+.hud {
+  position: absolute;
+  top: 75px;
+  left: 15px;
+  right: 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 5;
+}
+
+.instrument {
+  background: rgba(5, 12, 22, .65);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 6px;
+  padding: 10px;
+  min-width: 0;
+  flex: 1;
+  text-align: center;
+}
+
+.instrument span {
+  display: block;
+  font-size: 9px;
+  color: #b7c8d8;
+  letter-spacing: .5px;
+}
+
+.instrument strong {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 25px;
+}
+
+.instrument small {
+  font-size: 10px;
+  color: #b7c8d8;
+}
+
+.horizon {
+  position: absolute;
+  top: 48%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 2;
+}
+
+.horizon-line {
+  width: 100%;
+  height: 2px;
+  background: rgba(255,255,255,.65);
+  box-shadow: 0 0 12px white;
+}
+
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  transform: translateX(-50%);
+  font-size: 35px;
+  color: #aaffc8;
+  text-shadow: 0 0 8px #000;
+}
+
+#aircraft {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%, -50%);
+  font-size: 65px;
+  color: #18212a;
+  text-shadow: 0 3px 8px rgba(0,0,0,.6);
+  z-index: 4;
+}
+
+.controls {
+  position: absolute;
+  bottom: 45px;
+  left: 15px;
+  right: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 10;
+}
+
+.controls button {
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 12px;
+  background: rgba(5, 12, 22, .72);
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  touch-action: none;
+  user-select: none;
+}
+
+.controls button:active {
+  background: rgba(70, 130, 170, .9);
+}
+
+.steering,
+.vertical,
+.engine {
+  display: flex;
+  gap: 8px;
+}
+
+.engine {
+  flex-direction: column;
+}
+
+.engine button {
+  width: 85px;
+  height: 48px;
+  font-size: 11px;
+}
+
+#gas {
+  background: rgba(30, 115, 75, .85);
+}
+
+#brake {
+  background: rgba(140, 65, 50, .85);
+}
+
+.flight-footer {
+  position: absolute;
+  bottom: 12px;
+  left: 15px;
+  right: 15px;
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255,255,255,.75);
+  font-size: 10px;
+  letter-spacing: 1px;
+  z-index: 5;
+}
+
+@media (max-width: 500px) {
+  .flight-header {
+    font-size: 9px;
+    padding: 12px 9px;
+  }
+
+  .instrument {
+    padding: 8px 4px;
+  }
+
+  .instrument span {
+    font-size: 7px;
+  }
+
+  .instrument strong {
+    font-size: 21px;
+  }
+
+  .controls {
+    left: 8px;
+    right: 8px;
+    bottom: 48px;
+  }
+
+  .controls button {
+    width: 48px;
+    height: 52px;
+  }
+
+  .engine button {
+    width: 70px;
+    height: 44px;
+    font-size: 9px;
+  }
+
+  .steering,
+  .vertical,
+  .engine {
+    gap: 5px;
+  }
+}
