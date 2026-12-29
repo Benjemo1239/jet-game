@@ -2,9 +2,11 @@
 const speedDisplay = document.getElementById("speed");
 const altitudeDisplay = document.getElementById("altitude");
 const throttleDisplay = document.getElementById("throttle");
+const throttleValue = document.getElementById("throttleValue");
 const headingDisplay = document.getElementById("heading");
 const aircraft = document.getElementById("aircraft");
 const statusDisplay = document.getElementById("flightStatus");
+const throttleLever = document.getElementById("throttleLever");
 
 const flight = {
   speed: 0,
@@ -20,39 +22,37 @@ const input = {
   left: false,
   right: false,
   up: false,
-  down: false,
-  gas: false,
-  brake: false
+  down: false
 };
 
 function bindButton(id, key) {
   const button = document.getElementById(id);
-
   if (!button) return;
 
-  const start = event => {
+  button.addEventListener("pointerdown", event => {
     event.preventDefault();
     input[key] = true;
-  };
+    button.setPointerCapture(event.pointerId);
+  });
 
   const stop = event => {
     event.preventDefault();
     input[key] = false;
   };
 
-  button.addEventListener("pointerdown", start);
   button.addEventListener("pointerup", stop);
-  button.addEventListener("pointerleave", stop);
   button.addEventListener("pointercancel", stop);
-  button.addEventListener("contextmenu", event => event.preventDefault());
+  button.addEventListener("lostpointercapture", stop);
 }
 
 bindButton("left", "left");
 bindButton("right", "right");
 bindButton("up", "up");
 bindButton("down", "down");
-bindButton("gas", "gas");
-bindButton("brake", "brake");
+
+throttleLever.addEventListener("input", () => {
+  flight.throttle = Number(throttleLever.value);
+});
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
@@ -64,20 +64,12 @@ function update(now) {
   const dt = Math.min((now - previousTime) / 1000, 0.05);
   previousTime = now;
 
-  // Triebwerk
-  if (input.gas) flight.throttle += 35 * dt;
-  if (input.brake) flight.throttle -= 45 * dt;
-
-  flight.throttle = clamp(flight.throttle, 0, 100);
-
-  // Beschleunigung und Luftwiderstand
   const thrust = flight.throttle * 0.13;
   const drag = flight.speed * 0.018;
 
   flight.speed += (thrust - drag) * dt;
   flight.speed = clamp(flight.speed, 0, 1100);
 
-  // Steuerung
   let turn = 0;
   if (input.left) turn -= 1;
   if (input.right) turn += 1;
@@ -97,7 +89,6 @@ function update(now) {
   flight.pitch += (pitchInput * 35 - flight.pitch * 1.8) * dt;
   flight.pitch = clamp(flight.pitch, -35, 35);
 
-  // Flugbewegung
   const climbPower = Math.sin(flight.pitch * Math.PI / 180);
   const turnLift = Math.cos(flight.roll * Math.PI / 180);
 
@@ -108,15 +99,14 @@ function update(now) {
   flight.altitude += flight.verticalSpeed * dt;
   flight.altitude = clamp(flight.altitude, 0, 20000);
 
-  // Anzeige
   speedDisplay.textContent = Math.round(flight.speed);
   altitudeDisplay.textContent = Math.round(flight.altitude);
   throttleDisplay.textContent = Math.round(flight.throttle);
+  throttleValue.textContent = Math.round(flight.throttle) + "%";
 
   headingDisplay.textContent =
     "KURS: " + String(Math.round(flight.heading)).padStart(3, "0") + "°";
 
-  // Flugzeugdarstellung
   aircraft.style.transform =
     `translate(-50%, -50%) rotate(${flight.roll}deg) rotateX(${flight.pitch}deg)`;
 
