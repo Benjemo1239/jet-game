@@ -44,14 +44,26 @@
     <div id="aircraft">✈</div>
 
     <div class="controls">
-      <div class="steering">
-        <button id="left">◀</button>
-        <button id="right">▶</button>
-      </div>
 
-      <div class="vertical">
-        <button id="up">▲</button>
-        <button id="down">▼</button>
+      <div class="joystick-area">
+        <label for="controlMode">STEUERUNG</label>
+        <select id="controlMode">
+          <option value="simple">VEREINFACHT</option>
+          <option value="complex">KOMPLEX</option>
+        </select>
+
+        <div id="rudderButtons" class="rudder-buttons" hidden>
+          <button id="rudderLeft">RUDER ◀</button>
+          <button id="rudderRight">RUDER ▶</button>
+        </div>
+
+        <div id="joystick">
+          <div id="joystickBase">
+            <div id="joystickKnob"></div>
+          </div>
+        </div>
+
+        <span class="joystick-caption">JOYSTICK</span>
       </div>
 
       <div class="engine">
@@ -63,6 +75,7 @@
         </div>
         <strong id="throttleValue">0%</strong>
       </div>
+
     </div>
 
     <div class="flight-footer">
