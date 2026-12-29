@@ -10,8 +10,6 @@
 </head>
 <body>
   <div id="game">
-
-    <!-- 3D-Welt -->
     <div id="scene"></div>
 
     <header class="flight-header">
@@ -20,25 +18,21 @@
       <span id="flightStatus">READY</span>
     </header>
 
-    <!-- Kamera-Umschaltung -->
-    <button id="cameraToggle" class="camera-toggle">
-      KAMERA: AUSSENANSICHT
+    <button id="pauseButton" class="pause-button" aria-label="Spiel pausieren">
+      II
     </button>
 
-    <!-- Fluginstrumente -->
     <div class="hud">
       <div class="instrument">
         <span>GESCHWINDIGKEIT</span>
         <strong id="speed">0</strong>
         <small>KM/H</small>
       </div>
-
       <div class="instrument">
         <span>FLUGHÖHE</span>
         <strong id="altitude">1000</strong>
         <small>M</small>
       </div>
-
       <div class="instrument">
         <span>TRIEBWERK</span>
         <strong id="throttle">0</strong>
@@ -46,9 +40,7 @@
       </div>
     </div>
 
-    <!-- Steuerung -->
     <div class="controls">
-
       <div class="joystick-area">
         <label for="controlMode">STEUERUNG</label>
 
@@ -73,22 +65,13 @@
 
       <div class="engine">
         <span>SCHUB</span>
-
         <div class="throttle-control">
           <span>100%</span>
-          <input
-            type="range"
-            id="throttleLever"
-            min="0"
-            max="100"
-            value="0"
-          >
+          <input type="range" id="throttleLever" min="0" max="100" value="0">
           <span>0%</span>
         </div>
-
         <strong id="throttleValue">0%</strong>
       </div>
-
     </div>
 
     <div class="flight-footer">
@@ -96,6 +79,42 @@
       <span id="heading">KURS: 000°</span>
     </div>
 
+    <!-- PAUSENMENÜ -->
+    <div id="pauseMenu" class="pause-overlay" hidden>
+      <div class="pause-panel">
+        <div class="pause-heading">
+          <span>JET GAME</span>
+          <h1>PAUSE</h1>
+          <p>FLUGSIMULATOR ANGEHALTEN</p>
+        </div>
+
+        <button id="resumeButton" class="menu-button primary">
+          WEITERFLIEGEN
+        </button>
+
+        <div class="menu-section">
+          <h2>FLUGEINSTELLUNGEN</h2>
+
+          <label for="menuControlMode">STEUERUNGSMODUS</label>
+          <select id="menuControlMode">
+            <option value="simple">VEREINFACHT</option>
+            <option value="complex">KOMPLEX</option>
+          </select>
+
+          <button id="cameraToggle" class="menu-button">
+            KAMERA: AUSSENANSICHT
+          </button>
+
+          <button id="settingsButton" class="menu-button">
+            EINSTELLUNGEN
+          </button>
+        </div>
+
+        <a href="index.html" class="menu-button exit-button">
+          ZUM HAUPTMENÜ
+        </a>
+      </div>
+    </div>
   </div>
 
   <script type="module" src="flight.js"></script>
