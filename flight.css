@@ -4,8 +4,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html,
-body {
+html, body {
   margin: 0;
   width: 100%;
   height: 100%;
@@ -20,7 +19,6 @@ body {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: #82b9df;
 }
 
 #scene {
@@ -49,11 +47,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  background: linear-gradient(
-    180deg,
-    rgba(5, 12, 22, 0.9),
-    rgba(5, 12, 22, 0.1)
-  );
+  background: linear-gradient(180deg, rgba(5,12,22,.9), transparent);
   font-size: 11px;
   letter-spacing: 1.5px;
 }
@@ -64,22 +58,20 @@ body {
   font-weight: bold;
 }
 
-/* KAMERA */
+/* PAUSE BUTTON */
 
-.camera-toggle {
+.pause-button {
   position: absolute;
   z-index: 6;
-  top: 70px;
-  right: 18px;
-  padding: 12px 16px;
-  border: 1px solid rgba(255,255,255,0.5);
+  top: 65px;
+  right: 15px;
+  width: 45px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.5);
   border-radius: 6px;
-  background: rgba(8, 20, 34, 0.8);
+  background: rgba(5,16,29,.85);
   color: white;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  cursor: pointer;
+  font-size: 20px;
 }
 
 /* HUD */
@@ -96,8 +88,8 @@ body {
 .instrument {
   min-width: 90px;
   padding: 10px;
-  background: rgba(5, 16, 29, 0.78);
-  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(5,16,29,.78);
+  border: 1px solid rgba(255,255,255,.2);
   border-radius: 5px;
 }
 
@@ -112,7 +104,6 @@ body {
   display: inline-block;
   margin-top: 5px;
   font-size: 24px;
-  font-weight: 600;
 }
 
 .instrument small {
@@ -136,8 +127,7 @@ body {
   pointer-events: none;
 }
 
-.joystick-area,
-.engine {
+.joystick-area, .engine {
   pointer-events: auto;
 }
 
@@ -148,24 +138,12 @@ body {
   gap: 8px;
 }
 
-.joystick-area label,
-.engine > span,
-.joystick-caption {
+.joystick-caption,
+.engine > span {
   font-size: 10px;
   letter-spacing: 1.5px;
   font-weight: bold;
-  color: white;
   text-shadow: 0 1px 5px black;
-}
-
-#controlMode {
-  width: 150px;
-  padding: 9px;
-  border: 1px solid rgba(255,255,255,0.4);
-  border-radius: 5px;
-  background: rgba(5,16,29,0.9);
-  color: white;
-  font-size: 10px;
 }
 
 #joystick {
@@ -182,17 +160,17 @@ body {
   position: relative;
   display: grid;
   place-items: center;
-  border: 2px solid rgba(255,255,255,0.6);
+  border: 2px solid rgba(255,255,255,.6);
   border-radius: 50%;
-  background: rgba(8,20,34,0.45);
-  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  background: rgba(8,20,34,.45);
+  box-shadow: 0 0 20px rgba(0,0,0,.3);
 }
 
 #joystickBase::before,
 #joystickBase::after {
   content: "";
   position: absolute;
-  background: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,.2);
 }
 
 #joystickBase::before {
@@ -210,11 +188,13 @@ body {
   height: 43px;
   z-index: 1;
   border-radius: 50%;
-  background: linear-gradient(145deg, #f3f6fa, #899aaa);
-  border: 2px solid #fff;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+  background: linear-gradient(145deg,#f3f6fa,#899aaa);
+  border: 2px solid white;
+  box-shadow: 0 3px 10px rgba(0,0,0,.5);
   pointer-events: none;
 }
+
+/* RUDER */
 
 .rudder-buttons {
   display: flex;
@@ -222,12 +202,13 @@ body {
 }
 
 .rudder-buttons button {
-  padding: 9px;
-  border: 1px solid rgba(255,255,255,0.4);
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,.4);
   border-radius: 5px;
-  background: rgba(8,20,34,0.85);
+  background: rgba(8,20,34,.9);
   color: white;
   font-size: 10px;
+  touch-action: none;
 }
 
 /* SCHUBHEBEL */
@@ -238,9 +219,9 @@ body {
   align-items: center;
   gap: 8px;
   padding: 12px;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,.2);
   border-radius: 7px;
-  background: rgba(5,16,29,0.78);
+  background: rgba(5,16,29,.78);
 }
 
 .throttle-control {
@@ -278,9 +259,114 @@ body {
   padding: 8px 18px;
   display: flex;
   justify-content: space-between;
-  background: rgba(5,16,29,0.8);
+  background: rgba(5,16,29,.8);
   font-size: 9px;
   letter-spacing: 1px;
+}
+
+/* PAUSENMENÜ */
+
+.pause-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(3,9,17,.88);
+  backdrop-filter: blur(9px);
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+.pause-overlay[hidden] {
+  display: none;
+}
+
+.pause-panel {
+  width: 100%;
+  max-width: 390px;
+  padding: 28px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 10px;
+  background: linear-gradient(145deg,#192b40,#0b1421);
+  box-shadow: 0 20px 70px rgba(0,0,0,.5);
+}
+
+.pause-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.pause-heading span {
+  color: #e44b43;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.pause-heading h1 {
+  margin: 8px 0;
+  font-size: 42px;
+  letter-spacing: 5px;
+}
+
+.pause-heading p {
+  color: #a8b8c9;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.menu-button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 5px;
+  background: rgba(255,255,255,.06);
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.menu-button.primary {
+  background: #b83232;
+  border-color: #e44b43;
+}
+
+.menu-section {
+  margin-top: 28px;
+}
+
+.menu-section h2 {
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.menu-section label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10px;
+  color: #a8b8c9;
+}
+
+#menuControlMode {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 5px;
+  background: #101d2d;
+  color: white;
+}
+
+.exit-button {
+  margin-top: 25px;
+  color: #ffaaa5;
 }
 
 /* MOBIL */
@@ -311,11 +397,9 @@ body {
     font-size: 19px;
   }
 
-  .camera-toggle {
+  .pause-button {
     top: 132px;
     right: 9px;
-    padding: 9px;
-    font-size: 9px;
   }
 
   .controls {
@@ -339,9 +423,5 @@ body {
 
   .throttle-control {
     height: 125px;
-  }
-
-  #controlMode {
-    width: 125px;
   }
 }
