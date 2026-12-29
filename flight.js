@@ -46,13 +46,12 @@ controlMode.addEventListener("change", () => {
   joystickKnob.style.transform = "translate(0px, 0px)";
 });
 
-// Joystick
+// Joystick-Bewegung
 function moveJoystick(event) {
   const rect = joystickBase.getBoundingClientRect();
 
   const centerX = rect.left + rect.width / 2;
   const centerY = rect.top + rect.height / 2;
-
   const maxDistance = rect.width * 0.29;
 
   const dx = event.clientX - centerX;
@@ -77,13 +76,17 @@ joystick.addEventListener("pointerdown", event => {
   event.preventDefault();
 
   joystickPointer = event.pointerId;
-  joystick.setPointerCapture(event.pointerId);
+
+  if (joystick.setPointerCapture) {
+    joystick.setPointerCapture(event.pointerId);
+  }
 
   moveJoystick(event);
 });
 
 joystick.addEventListener("pointermove", event => {
   if (event.pointerId !== joystickPointer) return;
+  event.preventDefault();
   moveJoystick(event);
 });
 
@@ -135,7 +138,6 @@ function update(now) {
   const dt = Math.min((now - previousTime) / 1000, 0.05);
   previousTime = now;
 
-  // Triebwerk
   const thrust = flight.throttle * 0.13;
   const drag = flight.speed * 0.018;
 
@@ -149,20 +151,15 @@ function update(now) {
   let turnInput = 0;
 
   if (controlMode.value === "simple") {
-    // Vereinfacht: Hoch = steigen.
-    // Links/rechts = gleichzeitig rollen und drehen.
     pitchInput = -input.y;
     rollInput = input.x;
     turnInput = input.x;
   } else {
-    // Komplex: Joystick nach hinten = steigen.
-    // Links/rechts = rollen.
     pitchInput = input.y;
     rollInput = input.x;
     turnInput = input.rudder;
   }
 
-  // Rollen
   flight.roll += (
     rollInput * 75 * controlPower -
     flight.roll * 2.3
@@ -170,7 +167,6 @@ function update(now) {
 
   flight.roll = clamp(flight.roll, -85, 85);
 
-  // Kursänderung
   const bankTurn = controlMode.value === "simple"
     ? turnInput * 40
     : Math.sin(flight.roll * Math.PI / 180) * 55 + turnInput * 30;
@@ -178,7 +174,6 @@ function update(now) {
   flight.heading += bankTurn * controlPower * dt;
   flight.heading = (flight.heading + 360) % 360;
 
-  // Steigen und Sinken
   flight.pitch += (
     pitchInput * 55 -
     flight.pitch * 1.8
@@ -196,7 +191,6 @@ function update(now) {
   flight.altitude += flight.verticalSpeed * dt;
   flight.altitude = clamp(flight.altitude, 0, 20000);
 
-  // Anzeigen
   speedDisplay.textContent = Math.round(flight.speed);
   altitudeDisplay.textContent = Math.round(flight.altitude);
   throttleDisplay.textContent = Math.round(flight.throttle);
@@ -207,7 +201,6 @@ function update(now) {
     String(Math.round(flight.heading)).padStart(3, "0") +
     "°";
 
-  // Flugzeugdarstellung
   aircraft.style.transform =
     `translate(-50%, -50%) rotate(${flight.roll}deg) rotateX(${flight.pitch}deg)`;
 
