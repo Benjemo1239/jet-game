@@ -1,7 +1,6 @@
 
 * {
   box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
 }
 
 html, body {
@@ -9,16 +8,11 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #101b2a;
+  background: #07111c;
   color: white;
   font-family: Arial, sans-serif;
   touch-action: none;
-}
-
-#game {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
+  user-select: none;
 }
 
 #scene {
@@ -33,452 +27,291 @@ html, body {
   height: 100%;
 }
 
-/* KOPFZEILE */
-
-.flight-header {
-  position: absolute;
+#topBar {
+  position: fixed;
   z-index: 5;
   top: 0;
   left: 0;
   width: 100%;
-  min-height: 55px;
-  padding: 16px 20px;
+  height: 65px;
+  padding: 0 20px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  background: linear-gradient(180deg, rgba(5,12,22,.9), transparent);
-  font-size: 11px;
-  letter-spacing: 1.5px;
+  justify-content: space-between;
+  background: linear-gradient(#07111ccc, transparent);
 }
 
-.flight-header a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
+.logo {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
-/* PAUSE BUTTON */
+.logo span {
+  color: #e44b50;
+}
 
-.pause-button {
-  position: absolute;
-  z-index: 6;
-  top: 65px;
-  right: 15px;
-  width: 45px;
+#flightStatus {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a9c4d9;
+}
+
+button, select {
+  font-family: inherit;
+}
+
+#pauseButton {
+  width: 42px;
   height: 42px;
-  border: 1px solid rgba(255,255,255,.5);
-  border-radius: 6px;
-  background: rgba(5,16,29,.85);
+  border: 1px solid #ffffff44;
+  border-radius: 8px;
+  background: #102236cc;
   color: white;
   font-size: 20px;
 }
 
-/* HUD */
-
-.hud {
-  position: absolute;
+#hud {
+  position: fixed;
   z-index: 4;
-  top: 75px;
-  left: 18px;
+  top: 80px;
+  left: 16px;
   display: flex;
-  gap: 10px;
+  gap: 8px;
+  pointer-events: none;
 }
 
-.instrument {
-  min-width: 90px;
-  padding: 10px;
-  background: rgba(5,16,29,.78);
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: 5px;
+.hudBox {
+  min-width: 80px;
+  padding: 9px 11px;
+  border: 1px solid #ffffff25;
+  border-radius: 6px;
+  background: #081522aa;
+  backdrop-filter: blur(8px);
 }
 
-.instrument span {
+.hudBox > small {
   display: block;
+  color: #9db4c8;
   font-size: 8px;
   letter-spacing: 1px;
-  color: #b7c8d8;
 }
 
-.instrument strong {
-  display: inline-block;
+.hudBox strong {
+  display: block;
   margin-top: 5px;
-  font-size: 24px;
+  font-size: 17px;
 }
 
-.instrument small {
-  margin-left: 3px;
+.hudBox strong small {
   font-size: 9px;
-  color: #b7c8d8;
+  color: #9db4c8;
 }
 
-/* STEUERUNG */
+#centerReticle {
+  position: fixed;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffffaa;
+  font-size: 24px;
+  pointer-events: none;
+}
 
-.controls {
-  position: absolute;
-  z-index: 5;
-  bottom: 45px;
+#controls {
+  position: fixed;
+  z-index: 6;
+  bottom: 20px;
   left: 0;
   width: 100%;
-  padding: 0 24px;
+  padding: 0 20px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   pointer-events: none;
 }
 
-.joystick-area, .engine {
-  pointer-events: auto;
-}
-
-.joystick-area {
+#joystickArea {
+  width: 150px;
+  height: 150px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 8px;
-}
-
-.joystick-caption,
-.engine > span {
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  font-weight: bold;
-  text-shadow: 0 1px 5px black;
-}
-
-#joystick {
-  width: 145px;
-  height: 145px;
-  display: grid;
-  place-items: center;
+  justify-content: center;
+  pointer-events: auto;
   touch-action: none;
 }
 
 #joystickBase {
-  width: 120px;
-  height: 120px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  border: 2px solid rgba(255,255,255,.6);
+  width: 125px;
+  height: 125px;
+  border: 2px solid #ffffff66;
   border-radius: 50%;
-  background: rgba(8,20,34,.45);
-  box-shadow: 0 0 20px rgba(0,0,0,.3);
-}
-
-#joystickBase::before,
-#joystickBase::after {
-  content: "";
-  position: absolute;
-  background: rgba(255,255,255,.2);
-}
-
-#joystickBase::before {
-  width: 1px;
-  height: 100%;
-}
-
-#joystickBase::after {
-  width: 100%;
-  height: 1px;
+  background: #0c203b99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px #0008;
 }
 
 #joystickKnob {
-  width: 43px;
-  height: 43px;
-  z-index: 1;
+  width: 52px;
+  height: 52px;
+  border: 2px solid #ffffffaa;
   border-radius: 50%;
-  background: linear-gradient(145deg,#f3f6fa,#899aaa);
-  border: 2px solid white;
-  box-shadow: 0 3px 10px rgba(0,0,0,.5);
-  pointer-events: none;
+  background: #e34b50cc;
+  box-shadow: 0 0 15px #e34b5066;
+  transform: translate(0, 0);
 }
 
-/* RUDER */
-
-.rudder-buttons {
-  display: flex;
-  gap: 8px;
-}
-
-.rudder-buttons button {
-  padding: 10px;
-  border: 1px solid rgba(255,255,255,.4);
-  border-radius: 5px;
-  background: rgba(8,20,34,.9);
-  color: white;
-  font-size: 10px;
-  touch-action: none;
-}
-
-/* SCHUBHEBEL */
-
-.engine {
+#rightControls {
+  width: 145px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.rudderRow {
+  display: flex;
   gap: 8px;
-  padding: 12px;
-  border: 1px solid rgba(255,255,255,.2);
+}
+
+.rudderRow button,
+#cameraButton {
+  height: 43px;
+  flex: 1;
+  border: 1px solid #ffffff55;
   border-radius: 7px;
-  background: rgba(5,16,29,.78);
+  background: #10243bcc;
+  color: white;
+  font-size: 18px;
 }
 
-.throttle-control {
-  height: 150px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.throttleLabel {
   font-size: 10px;
+  letter-spacing: 2px;
+  color: #c4d6e5;
 }
 
 #throttleLever {
-  width: 110px;
-  height: 28px;
-  transform: rotate(-90deg);
-  margin: 40px 0;
-  accent-color: #e44b43;
-  touch-action: pan-x;
-}
-
-#throttleValue {
-  font-size: 19px;
-}
-
-/* FUSSZEILE */
-
-.flight-footer {
-  position: absolute;
-  z-index: 4;
-  bottom: 0;
-  left: 0;
   width: 100%;
-  min-height: 30px;
-  padding: 8px 18px;
-  display: flex;
-  justify-content: space-between;
-  background: rgba(5,16,29,.8);
-  font-size: 9px;
+  accent-color: #e34b50;
+}
+
+#cameraButton {
+  font-size: 10px;
   letter-spacing: 1px;
 }
 
-/* PAUSENMENÜ */
-
-.pause-overlay {
+#pauseMenu {
   position: fixed;
   z-index: 20;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px;
-  background: rgba(3,9,17,.88);
-  backdrop-filter: blur(9px);
-  overflow-y: auto;
-  touch-action: pan-y;
+  background: #030914dd;
+  backdrop-filter: blur(12px);
 }
 
-.pause-overlay[hidden] {
-  display: none;
+#pauseMenu.hidden {
+  display: none !important;
 }
 
-.pause-panel {
-  width: 100%;
-  max-width: 390px;
-  padding: 28px;
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: 10px;
-  background: linear-gradient(145deg,#192b40,#0b1421);
-  box-shadow: 0 20px 70px rgba(0,0,0,.5);
+.pausePanel {
+  width: min(340px, calc(100% - 40px));
+  padding: 30px;
+  border: 1px solid #ffffff22;
+  border-radius: 12px;
+  background: #101e30;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
-.pause-heading {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.pause-heading span {
-  color: #e44b43;
-  font-size: 11px;
+.menuLogo {
+  color: #e34b50;
+  font-size: 12px;
+  font-weight: bold;
   letter-spacing: 4px;
 }
 
-.pause-heading h1 {
-  margin: 8px 0;
-  font-size: 42px;
-  letter-spacing: 5px;
+.pausePanel h1 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  letter-spacing: 4px;
 }
 
-.pause-heading p {
-  color: #a8b8c9;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.menu-button {
-  display: block;
+.pausePanel button,
+.pausePanel select {
   width: 100%;
-  padding: 14px;
-  margin-top: 10px;
-  border: 1px solid rgba(255,255,255,.25);
-  border-radius: 5px;
-  background: rgba(255,255,255,.06);
+  min-height: 45px;
+  padding: 10px;
+  border: 1px solid #ffffff33;
+  border-radius: 6px;
+  background: #1a3048;
   color: white;
-  text-align: center;
-  text-decoration: none;
-  font-size: 11px;
+}
+
+.pausePanel .mainButton {
+  background: #b8323c;
+  border-color: #e34b50;
   font-weight: bold;
-  letter-spacing: 1px;
 }
 
-.menu-button.primary {
-  background: #b83232;
-  border-color: #e44b43;
-}
-
-.menu-section {
-  margin-top: 28px;
-}
-
-.menu-section h2 {
-  font-size: 12px;
-  letter-spacing: 2px;
-  margin-bottom: 18px;
-}
-
-.menu-section label {
-  display: block;
-  margin-bottom: 8px;
+.pausePanel label {
+  margin-top: 8px;
+  color: #a9c4d9;
   font-size: 10px;
-  color: #a8b8c9;
+  letter-spacing: 2px;
 }
 
-#menuControlMode {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid rgba(255,255,255,.3);
-  border-radius: 5px;
-  background: #101d2d;
-  color: white;
+.pausePanel a {
+  margin-top: 10px;
+  color: #a9c4d9;
+  text-align: center;
+  font-size: 12px;
+  text-decoration: none;
 }
-
-.exit-button {
-  margin-top: 25px;
-  color: #ffaaa5;
-}
-
-/* MOBIL */
 
 @media (max-width: 600px) {
-  .flight-header {
-    padding: 13px 10px;
-    font-size: 9px;
-    gap: 5px;
-  }
-
-  .hud {
-    top: 65px;
+  #hud {
+    top: 72px;
     left: 8px;
     gap: 5px;
   }
 
-  .instrument {
-    min-width: 75px;
+  .hudBox {
+    min-width: 68px;
     padding: 7px;
   }
 
-  .instrument span {
+  .hudBox strong {
+    font-size: 14px;
+  }
+
+  .hudBox > small {
     font-size: 7px;
   }
 
-  .instrument strong {
-    font-size: 19px;
-  }
-
-  .pause-button {
-    top: 132px;
-    right: 9px;
-  }
-
-  .controls {
-    bottom: 40px;
+  #controls {
     padding: 0 10px;
+    bottom: 12px;
   }
 
-  #joystick {
-    width: 125px;
-    height: 125px;
+  #joystickArea {
+    width: 135px;
+    height: 140px;
   }
 
   #joystickBase {
-    width: 105px;
-    height: 105px;
+    width: 115px;
+    height: 115px;
   }
 
-  .engine {
-    padding: 8px;
+  #rightControls {
+    width: 125px;
   }
-
-  .throttle-control {
-    height: 125px;
-  }
-
-  .pause-menu {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(3, 10, 20, 0.88);
-  padding: 20px;
-}
-
-.pause-menu.hidden {
-  display: none !important;
-}
-
-.pause-panel {
-  width: 100%;
-  max-width: 380px;
-  padding: 28px;
-  background: #101d2c;
-  border: 1px solid #344b60;
-  border-radius: 16px;
-  color: white;
-  text-align: center;
-}
-
-.pause-panel h2 {
-  font-size: 30px;
-  letter-spacing: 5px;
-}
-
-.pause-panel button,
-.pause-panel select,
-.pause-panel .menu-button {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  margin-top: 15px;
-  padding: 14px;
-  border: 1px solid #52677d;
-  border-radius: 8px;
-  background: #1b3045;
-  color: white;
-  font-size: 15px;
-  text-align: center;
-  text-decoration: none;
-}
-
-.pause-panel button {
-  cursor: pointer;
-}
-
-.pause-panel #resumeButton {
-  background: #b52c35;
-  border-color: #b52c35;
-
 }
