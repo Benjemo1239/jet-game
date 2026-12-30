@@ -4,98 +4,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#101b2a">
-  <title>JET GAME | 3D Flight Simulator</title>
+  <title>JET GAME – Flight</title>
   <link rel="stylesheet" href="flight.css">
 </head>
 <body>
-  <div id="game">
-    <div id="scene"></div>
+  <div id="scene"></div>
 
-    <header class="flight-header">
-      <a href="index.html">← HAUPTMENÜ</a>
-      <span>JET GAME / FLIGHT TEST</span>
-      <span id="flightStatus">READY</span>
-    </header>
+  <header id="topBar">
+    <div class="logo">JET <span>GAME</span></div>
+    <div id="flightStatus">FLIGHT READY</div>
+    <button id="pauseButton">Ⅱ</button>
+  </header>
 
-    <button id="pauseButton" class="pause-button">Ⅱ</button>
+  <section id="hud">
+    <div class="hudBox">
+      <small>GESCHWINDIGKEIT</small>
+      <strong><span id="speed">350</span> <small>KM/H</small></strong>
+    </div>
+    <div class="hudBox">
+      <small>HÖHE</small>
+      <strong><span id="altitude">1200</span> <small>M</small></strong>
+    </div>
+    <div class="hudBox">
+      <small>KURS</small>
+      <strong><span id="heading">000</span>°</strong>
+    </div>
+    <div class="hudBox">
+      <small>SCHUB</small>
+      <strong><span id="throttleValue">65</span>%</strong>
+    </div>
+  </section>
 
-    <div class="hud">
-      <div class="instrument">
-        <span>GESCHWINDIGKEIT</span>
-        <strong id="speed">0</strong>
-        <small>KM/H</small>
-      </div>
-      <div class="instrument">
-        <span>FLUGHÖHE</span>
-        <strong id="altitude">1000</strong>
-        <small>M</small>
-      </div>
-      <div class="instrument">
-        <span>TRIEBWERK</span>
-        <strong id="throttle">0</strong>
-        <small>%</small>
+  <div id="centerReticle">+</div>
+
+  <div id="controls">
+    <div id="joystickArea">
+      <div id="joystickBase">
+        <div id="joystickKnob"></div>
       </div>
     </div>
 
-    <div class="controls">
-      <div class="joystick-area">
-        <div id="rudderButtons" class="rudder-buttons" hidden>
-          <button id="rudderLeft">RUDER ◀</button>
-          <button id="rudderRight">RUDER ▶</button>
-        </div>
-
-        <div id="joystick">
-          <div id="joystickBase">
-            <div id="joystickKnob"></div>
-          </div>
-        </div>
-
-        <span class="joystick-caption">JOYSTICK</span>
+    <div id="rightControls">
+      <div class="rudderRow">
+        <button id="rudderLeft">◀</button>
+        <button id="rudderRight">▶</button>
       </div>
-
-      <div class="engine">
-        <span>SCHUB</span>
-        <div class="throttle-control">
-          <span>100%</span>
-          <input type="range" id="throttleLever" min="0" max="100" value="0">
-          <span>0%</span>
-        </div>
-        <strong id="throttleValue">0%</strong>
-      </div>
+      <div class="throttleLabel">SCHUB</div>
+      <input id="throttleLever" type="range" min="0" max="100" value="65">
+      <button id="cameraButton">KAMERA</button>
     </div>
-
-    <div class="flight-footer">
-      <span>3D FLIGHT SIMULATOR</span>
-      <span id="heading">KURS: 000°</span>
-    </div>
-
-  <!-- PAUSENMENÜ -->
-<div id="pauseMenu" class="pause-menu hidden">
-  <div class="pause-panel">
-    <h2>PAUSE</h2>
-    <p>FLIGHT CONTROL</p>
-
-    <button id="resumeButton">
-      WEITERFLIEGEN
-    </button>
-
-    <label for="menuControlMode">Steuerung</label>
-    <select id="menuControlMode">
-      <option value="simple">Vereinfacht</option>
-      <option value="complex">Komplex</option>
-    </select>
-
-    <button id="cameraToggle">
-      Cockpitkamera
-    </button>
-
-    <a href="index.html" class="menu-button">
-      HAUPTMENÜ
-    </a>
   </div>
-</div> 
-    
+
+  <div id="pauseMenu" class="hidden">
+    <div class="pausePanel">
+      <div class="menuLogo">JET GAME</div>
+      <h1>PAUSE</h1>
+
+      <button id="resumeButton" class="mainButton">WEITERFLIEGEN</button>
+
+      <label for="menuControlMode">STEUERUNG</label>
+      <select id="menuControlMode">
+        <option value="simple">Vereinfacht</option>
+        <option value="complex">Komplex</option>
+      </select>
+
+      <button id="cameraToggle">KAMERA WECHSELN</button>
+      <a href="index.html">ZUM HAUPTMENÜ</a>
+    </div>
+  </div>
+
   <script type="module" src="flight.js"></script>
 </body>
 </html>
