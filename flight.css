@@ -424,4 +424,61 @@ html, body {
   .throttle-control {
     height: 125px;
   }
+
+  .pause-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 10, 20, 0.88);
+  padding: 20px;
+}
+
+.pause-menu.hidden {
+  display: none !important;
+}
+
+.pause-panel {
+  width: 100%;
+  max-width: 380px;
+  padding: 28px;
+  background: #101d2c;
+  border: 1px solid #344b60;
+  border-radius: 16px;
+  color: white;
+  text-align: center;
+}
+
+.pause-panel h2 {
+  font-size: 30px;
+  letter-spacing: 5px;
+}
+
+.pause-panel button,
+.pause-panel select,
+.pause-panel .menu-button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 15px;
+  padding: 14px;
+  border: 1px solid #52677d;
+  border-radius: 8px;
+  background: #1b3045;
+  color: white;
+  font-size: 15px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.pause-panel button {
+  cursor: pointer;
+}
+
+.pause-panel #resumeButton {
+  background: #b52c35;
+  border-color: #b52c35;
+
 }
