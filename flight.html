@@ -70,40 +70,32 @@
       <span id="heading">KURS: 000°</span>
     </div>
 
-    <!-- PAUSENMENÜ -->
-    <div id="pauseMenu" class="pause-overlay" hidden>
-      <div class="pause-panel">
-        <div class="pause-heading">
-          <span>JET GAME</span>
-          <h1>PAUSE</h1>
-          <p>FLUGSIMULATOR ANGEHALTEN</p>
-        </div>
+  <!-- PAUSENMENÜ -->
+<div id="pauseMenu" class="pause-menu hidden">
+  <div class="pause-panel">
+    <h2>PAUSE</h2>
+    <p>FLIGHT CONTROL</p>
 
-        <button id="resumeButton" class="menu-button primary">
-          WEITERFLIEGEN
-        </button>
+    <button id="resumeButton">
+      WEITERFLIEGEN
+    </button>
 
-        <div class="menu-section">
-          <h2>FLUGEINSTELLUNGEN</h2>
+    <label for="menuControlMode">Steuerung</label>
+    <select id="menuControlMode">
+      <option value="simple">Vereinfacht</option>
+      <option value="complex">Komplex</option>
+    </select>
 
-          <label for="menuControlMode">STEUERUNGSMODUS</label>
-          <select id="menuControlMode">
-            <option value="simple">VEREINFACHT</option>
-            <option value="complex">KOMPLEX</option>
-          </select>
+    <button id="cameraToggle">
+      Cockpitkamera
+    </button>
 
-          <button id="cameraToggle" class="menu-button">
-            KAMERA: AUSSENANSICHT
-          </button>
-        </div>
-
-        <a href="index.html" class="menu-button exit-button">
-          ZUM HAUPTMENÜ
-        </a>
-      </div>
-    </div>
+    <a href="index.html" class="menu-button">
+      HAUPTMENÜ
+    </a>
   </div>
-
+</div> 
+    
   <script type="module" src="flight.js"></script>
 </body>
 </html>
