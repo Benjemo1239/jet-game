@@ -5,7 +5,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>JET GAME – Flight</title>
+
   <link rel="stylesheet" href="flight.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
   <div id="scene"></div>
@@ -49,6 +59,7 @@
         <button id="rudderLeft">◀</button>
         <button id="rudderRight">▶</button>
       </div>
+
       <div class="throttleLabel">SCHUB</div>
       <input id="throttleLever" type="range" min="0" max="100" value="65">
       <button id="cameraButton">KAMERA</button>
